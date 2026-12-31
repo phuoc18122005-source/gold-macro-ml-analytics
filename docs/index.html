@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold & Macro Quantitative ML Dashboard | Phan Thị Như Phước</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --gold: #f59e0b;
+      --green: #34d399;
+      --red: #fb7185;
+      --blue: #38bdf8;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 16px; border-bottom: 1px solid var(--card-border); padding-bottom: 20px; margin-bottom: 24px;
+    }
+    h1 { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
+    h1 span { color: var(--gold); }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .meta-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 500;
+    }
+    .badge.live { border-color: rgba(52,211,153,0.45); color: var(--green); }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-bottom: 24px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 1.55rem; font-weight: 700; margin: 6px 0 4px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); }
+    .bull { color: var(--green); }
+    .bear { color: var(--red); }
+    .neut { color: var(--gold); }
+    .grid-2 {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 18px; margin-bottom: 20px;
+    }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--card-border);
+      border-radius: 12px; padding: 18px 20px;
+    }
+    .card h2 { font-size: 1.02rem; font-weight: 600; margin-bottom: 4px; }
+    .card .desc { font-size: 0.82rem; color: var(--muted); margin-bottom: 14px; }
+    .chart-wrap { position: relative; height: 290px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    th, td { padding: 10px 8px; text-align: right; border-bottom: 1px solid var(--card-border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    footer {
+      margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--card-border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1><span>Gold &amp; Macro</span> Quantitative ML Dashboard</h1>
+        <p class="subtitle">Automated Daily ETL · Purged Walk-Forward ML (XGBoost) · SHAP Attribution · VaR / CVaR Risk</p>
+      </div>
+      <div class="meta-badges">
+        <span class="badge live" id="badge-updated">Loading live data...</span>
+        <span class="badge" id="badge-market-date">Market Close: —</span>
+        <a class="badge" href="https://github.com/phuoc18122005-source/gold-macro-ml-analytics" target="_blank">GitHub Repo ↗</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">Gold Futures (GC=F)</div>
+        <div class="kpi-value" id="kpi-gold">—</div>
+        <div class="kpi-sub" id="kpi-gold-sub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Implied VN Gold (Lượng)</div>
+        <div class="kpi-value" id="kpi-vnd">—</div>
+        <div class="kpi-sub" id="kpi-vnd-sub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">5-Day ML Signal (XGBoost)</div>
+        <div class="kpi-value" id="kpi-signal">—</div>
+        <div class="kpi-sub" id="kpi-signal-sub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">1D Tail Risk (95% VaR / CVaR)</div>
+        <div class="kpi-value bear" id="kpi-var">—</div>
+        <div class="kpi-sub" id="kpi-var-sub">—</div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Gold Price Trend (USD/oz &amp; Implied Million VND/lượng)</h2>
+        <p class="desc">Last 1 year of daily validated market closes updated automatically via GitHub Actions.</p>
+        <div class="chart-wrap"><canvas id="priceChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Purged Walk-Forward Out-of-Sample Equity Curves</h2>
+        <p class="desc">Cumulative growth of $1 (5 bps transaction cost) vs. Buy &amp; Hold Gold benchmark.</p>
+        <div class="chart-wrap"><canvas id="backtestChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Latest-Day SHAP Signal Attribution</h2>
+        <p class="desc">Exact macro &amp; momentum drivers pushing today's XGBoost prediction Bullish (+) or Bearish (-).</p>
+        <div class="chart-wrap"><canvas id="shapLiveChart"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Global Feature Importance (Mean |SHAP|)</h2>
+        <p class="desc">Top 10 most influential features across the recent 400 trading days.</p>
+        <div class="chart-wrap"><canvas id="shapGlobalChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Out-of-Sample Model Performance Comparison</h2>
+      <p class="desc">Strictly purged expanding-window walk-forward evaluation (5-trading-day horizon, zero look-ahead bias).</p>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>ROC-AUC</th>
+              <th>F1-Score</th>
+              <th>Brier</th>
+              <th>Ann. Return</th>
+              <th>Sharpe</th>
+              <th>Max Drawdown</th>
+            </tr>
+          </thead>
+          <tbody id="model-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by <strong>Phan Thị Như Phước</strong> · Quantitative Finance &amp; Data Science (UFM)</div>
+      <div>
+        <a href="https://phuoc18122005-source.github.io/da-portfolio/" target="_blank">DA Portfolio</a> ·
+        <a href="https://github.com/phuoc18122005-source/gold-macro-ml-analytics" target="_blank">Source Code &amp; Daily Logs</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const gridColor = 'rgba(148, 163, 184, 0.14)';
+    const tickColor = '#94a3b8';
+
+    async function init() {
+      const res = await fetch('./dashboard_data.json?t=' + Date.now());
+      const data = await res.json();
+      const s = data.summary;
+      const ms = s.market_snapshot;
+      const ml = s.ml_forecast;
+      const rk = s.risk_metrics;
+
+      document.getElementById('badge-updated').textContent = 'Auto-Updated: ' + s.updated_utc;
+      document.getElementById('badge-market-date').textContent = 'Market Close: ' + s.latest_market_date;
+
+      document.getElementById('kpi-gold').textContent = '$' + ms.gold_usd_oz.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      const chgCls = ms.gold_daily_chg_pct >= 0 ? 'bull' : 'bear';
+      document.getElementById('kpi-gold-sub').innerHTML =
+        `<span class="${chgCls}">${ms.gold_daily_chg_pct >= 0 ? '+' : ''}${ms.gold_daily_chg_pct.toFixed(2)}%</span> 1D · YTD ${ms.gold_ytd_pct >= 0 ? '+' : ''}${ms.gold_ytd_pct.toFixed(2)}%`;
+
+      document.getElementById('kpi-vnd').textContent = ms.gold_vnd_tael_m.toFixed(2) + 'M VND';
+      document.getElementById('kpi-vnd-sub').textContent = `USD/VND: ${ms.usdvnd.toLocaleString()} · DXY: ${ms.dxy} · US10Y: ${ms.us10y_pct}%`;
+
+      const sigEl = document.getElementById('kpi-signal');
+      sigEl.textContent = ml.signal;
+      sigEl.className = 'kpi-value ' + (ml.signal === 'BULLISH' ? 'bull' : ml.signal === 'BEARISH' ? 'bear' : 'neut');
+      document.getElementById('kpi-signal-sub').textContent = `P(Up 5D): ${ml.prob_up_pct.toFixed(1)}% · RSI(14): ${ms.rsi_14}`;
+
+      document.getElementById('kpi-var').textContent = `${rk.var_95_1d_pct.toFixed(2)}% / ${rk.cvar_95_1d_pct.toFixed(2)}%`;
+      document.getElementById('kpi-var-sub').textContent = `5D 95% VaR (10 lượng): ~${rk.var_95_5d_per_10_tael_vnd_m.toFixed(2)}M VND`;
+
+      // 1. Price Chart
+      new Chart(document.getElementById('priceChart'), {
+        type: 'line',
+        data: {
+          labels: data.price_series.dates,
+          datasets: [
+            { label: 'Gold (USD/oz)', data: data.price_series.gold_usd, borderColor: '#f59e0b', backgroundColor: 'rgba(245,158,11,0.1)', borderWidth: 2, pointRadius: 0, yAxisID: 'y' },
+            { label: 'Implied VN (M VND/lượng)', data: data.price_series.gold_vnd_tael_m, borderColor: '#34d399', borderWidth: 1.6, borderDash: [4, 3], pointRadius: 0, yAxisID: 'y1' }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } },
+          scales: {
+            x: { ticks: { color: tickColor, maxTicksLimit: 8 }, grid: { color: gridColor } },
+            y: { position: 'left', ticks: { color: '#f59e0b' }, grid: { color: gridColor } },
+            y1: { position: 'right', ticks: { color: '#34d399' }, grid: { drawOnChartArea: false } }
+          }
+        }
+      });
+
+      // 2. Backtest Chart
+      new Chart(document.getElementById('backtestChart'), {
+        type: 'line',
+        data: {
+          labels: data.backtest_series.dates,
+          datasets: [
+            { label: 'Buy & Hold', data: data.backtest_series.buy_hold, borderColor: '#94a3b8', borderDash: [5, 4], borderWidth: 1.6, pointRadius: 0 },
+            { label: 'Logistic Regression', data: data.backtest_series.logistic, borderColor: '#38bdf8', borderWidth: 1.6, pointRadius: 0 },
+            { label: 'Random Forest', data: data.backtest_series.random_forest, borderColor: '#a78bfa', borderWidth: 1.6, pointRadius: 0 },
+            { label: 'XGBoost', data: data.backtest_series.xgboost, borderColor: '#f59e0b', borderWidth: 2.3, pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: '#e2e8f0' } } },
+          scales: {
+            x: { ticks: { color: tickColor, maxTicksLimit: 8 }, grid: { color: gridColor } },
+            y: { ticks: { color: tickColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      // 3. Live SHAP
+      new Chart(document.getElementById('shapLiveChart'), {
+        type: 'bar',
+        data: {
+          labels: data.shap_live.map(d => d.label),
+          datasets: [{
+            label: 'SHAP Impact',
+            data: data.shap_live.map(d => d.value),
+            backgroundColor: data.shap_live.map(d => d.value >= 0 ? 'rgba(52,211,153,0.85)' : 'rgba(251,113,133,0.85)'),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+            y: { ticks: { color: '#e2e8f0' }, grid: { display: false } }
+          }
+        }
+      });
+
+      // 4. Global SHAP
+      new Chart(document.getElementById('shapGlobalChart'), {
+        type: 'bar',
+        data: {
+          labels: data.shap_global.map(d => d.label),
+          datasets: [{
+            label: 'Mean |SHAP|',
+            data: data.shap_global.map(d => d.value),
+            backgroundColor: 'rgba(56,189,248,0.85)',
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: tickColor }, grid: { color: gridColor } },
+            y: { ticks: { color: '#e2e8f0' }, grid: { display: false } }
+          }
+        }
+      });
+
+      // 5. Table
+      const tbody = document.getElementById('model-table-body');
+      tbody.innerHTML = s.model_comparison.map(r => `
+        <tr>
+          <td><strong>${r.model}</strong></td>
+          <td>${r.accuracy_pct.toFixed(2)}%</td>
+          <td>${r.roc_auc.toFixed(3)}</td>
+          <td>${r.f1_score.toFixed(3)}</td>
+          <td>${r.brier_score !== null && !isNaN(r.brier_score) ? r.brier_score.toFixed(4) : '—'}</td>
+          <td>${r.ann_return_pct.toFixed(2)}%</td>
+          <td>${r.sharpe_ratio.toFixed(2)}</td>
+          <td class="bear">${r.max_drawdown_pct.toFixed(2)}%</td>
+        </tr>
+      `).join('');
+    }
+    init();
+  </script>
+</body>
+</html>

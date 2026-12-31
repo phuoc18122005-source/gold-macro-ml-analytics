@@ -1,0 +1,124 @@
+{
+  "updated_utc": "2026-12-31 08:34 UTC",
+  "latest_market_date": "2026-12-31",
+  "market_snapshot": {
+    "gold_usd_oz": 3572.0,
+    "gold_daily_chg_pct": 1.09,
+    "gold_ytd_pct": -17.5,
+    "gold_vnd_tael_m": 111.69,
+    "usdvnd": 25935.0,
+    "dxy": 107.14,
+    "us10y_pct": 5.06,
+    "rsi_14": 39.8,
+    "vol_20d_ann_pct": 21.66
+  },
+  "ml_forecast": {
+    "horizon_trading_days": 5,
+    "model_used": "XGBoost Classifier",
+    "prob_up_pct": 21.3,
+    "signal": "BEARISH",
+    "top_live_drivers": [
+      {
+        "feature": "US 10Y Treasury Yield",
+        "shap_impact": -1.3917,
+        "direction": "Bearish"
+      },
+      {
+        "feature": "Seasonality (Cos)",
+        "shap_impact": 0.1988,
+        "direction": "Bullish"
+      },
+      {
+        "feature": "USD Index (DXY) 20D Chg",
+        "shap_impact": -0.1596,
+        "direction": "Bearish"
+      },
+      {
+        "feature": "Gold vs SMA(200)",
+        "shap_impact": 0.1523,
+        "direction": "Bullish"
+      },
+      {
+        "feature": "S&P 500 5D Return",
+        "shap_impact": -0.1448,
+        "direction": "Bearish"
+      },
+      {
+        "feature": "Gold-DXY 20D Corr",
+        "shap_impact": -0.0925,
+        "direction": "Bearish"
+      }
+    ]
+  },
+  "risk_metrics": {
+    "var_95_1d_pct": -3.01,
+    "cvar_95_1d_pct": -4.27,
+    "var_99_1d_pct": -4.23,
+    "cvar_99_1d_pct": -7.11,
+    "var_95_5d_pct": -6.82,
+    "cvar_95_5d_pct": -8.95,
+    "current_drawdown_pct": -32.84,
+    "var_95_5d_per_10_tael_vnd_m": 76.17
+  },
+  "model_comparison": [
+    {
+      "model": "Buy & Hold (Benchmark)",
+      "accuracy_pct": 57.67,
+      "roc_auc": 0.5,
+      "f1_score": 0.732,
+      "brier_score": NaN,
+      "ann_return_pct": 18.13,
+      "ann_vol_pct": 23.97,
+      "sharpe_ratio": 0.76,
+      "max_drawdown_pct": -33.9,
+      "time_in_market_pct": 100.0
+    },
+    {
+      "model": "LogisticRegression",
+      "accuracy_pct": 52.0,
+      "roc_auc": 0.504,
+      "f1_score": 0.604,
+      "brier_score": 0.2647,
+      "ann_return_pct": 7.94,
+      "ann_vol_pct": 17.81,
+      "sharpe_ratio": 0.45,
+      "max_drawdown_pct": -30.64,
+      "time_in_market_pct": 63.7
+    },
+    {
+      "model": "RandomForest",
+      "accuracy_pct": 51.5,
+      "roc_auc": 0.46,
+      "f1_score": 0.651,
+      "brier_score": 0.2562,
+      "ann_return_pct": 9.12,
+      "ann_vol_pct": 20.51,
+      "sharpe_ratio": 0.44,
+      "max_drawdown_pct": -34.13,
+      "time_in_market_pct": 81.3
+    },
+    {
+      "model": "XGBoost",
+      "accuracy_pct": 50.67,
+      "roc_auc": 0.461,
+      "f1_score": 0.622,
+      "brier_score": 0.2786,
+      "ann_return_pct": 1.49,
+      "ann_vol_pct": 19.24,
+      "sharpe_ratio": 0.08,
+      "max_drawdown_pct": -35.53,
+      "time_in_market_pct": 73.0
+    }
+  ],
+  "data_quality": {
+    "run_timestamp_utc": "2026-12-31 08:34 UTC",
+    "row_count": 2264,
+    "date_start": "2018-01-02",
+    "date_end": "2026-12-31",
+    "missing_values_after_clean": 0,
+    "duplicate_dates": 0,
+    "gold_price_positive": true,
+    "max_abs_daily_gold_return_pct": 10.78,
+    "status": "PASSED"
+  }
+}

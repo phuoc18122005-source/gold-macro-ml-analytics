@@ -1,0 +1,11 @@
+{
+  "run_timestamp_utc": "2026-12-31 08:34 UTC",
+  "row_count": 2264,
+  "date_start": "2018-01-02",
+  "date_end": "2026-12-31",
+  "missing_values_after_clean": 0,
+  "duplicate_dates": 0,
+  "gold_price_positive": true,
+  "max_abs_daily_gold_return_pct": 10.78,
+  "status": "PASSED"
+}

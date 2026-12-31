@@ -12,7 +12,7 @@
 
 ## Live Market & ML Snapshot *(Auto-Updated Daily)*
 
-- **Last Pipeline Run:** `2026-12-31 08:34 UTC`
+- **Last Pipeline Run:** `2026-12-31 08:50 UTC`
 - **Latest Market Close:** `2026-12-31`
 - **Data Quality Status:** `PASSED` (2264 validated trading days, 0 missing values)
 
@@ -20,8 +20,8 @@
 | :--- | :---: | :--- |
 | **Gold Futures (`GC=F`)** | **$3,572.00 / oz** | Daily: `+1.09%` \| YTD: `-17.50%` |
 | **Implied VN Gold Price** | **111.69M VND / lượng** | Based on USD/VND `25,935` |
-| **Macro Indicators** | DXY `107.14` \| US 10Y `5.06%` | RSI(14): `39.8` \| 20D Vol: `21.66%` |
-| **5-Day ML Signal (XGBoost)** | **`BEARISH`** | `P(Up 5D) = 21.3%` |
+| **Macro Indicators** | DXY `107.19` \| US 10Y `5.06%` | RSI(14): `39.8` \| 20D Vol: `21.66%` |
+| **5-Day ML Signal (XGBoost)** | **`BEARISH`** | `P(Up 5D) = 29.1%` |
 | **Tail Risk (1Y Historical)** | 1D 95% VaR: `-3.01%` \| CVaR: `-4.27%` | 5D 95% VaR / 10 lượng: **~76.17M VND** |
 
 ---
@@ -42,18 +42,18 @@
 | **Buy & Hold (Benchmark)** | 57.67% | 0.500 | 0.732 | — | 18.13% | 0.76 | -33.90% |
 | **LogisticRegression** | 52.00% | 0.504 | 0.604 | 0.2647 | 7.94% | 0.45 | -30.64% |
 | **RandomForest** | 51.50% | 0.460 | 0.651 | 0.2562 | 9.12% | 0.44 | -34.13% |
-| **XGBoost** | 50.67% | 0.461 | 0.622 | 0.2786 | 1.49% | 0.08 | -35.53% |
+| **XGBoost** | 50.50% | 0.445 | 0.618 | 0.2847 | 3.95% | 0.21 | -32.49% |
 
 ### Top Live SHAP Drivers Behind Today's `BEARISH` Signal
 
 | Feature | Latest SHAP Impact | Direction |
 | :--- | :---: | :---: |
-| US 10Y Treasury Yield | `-1.3917` | **Bearish** |
-| Seasonality (Cos) | `+0.1988` | **Bullish** |
-| USD Index (DXY) 20D Chg | `-0.1596` | **Bearish** |
-| Gold vs SMA(200) | `+0.1523` | **Bullish** |
-| S&P 500 5D Return | `-0.1448` | **Bearish** |
-| Gold-DXY 20D Corr | `-0.0925` | **Bearish** |
+| US 10Y Treasury Yield | `-1.2166` | **Bearish** |
+| Seasonality (Cos) | `+0.2193` | **Bullish** |
+| USD Index (DXY) 20D Chg | `-0.1513` | **Bearish** |
+| Gold vs SMA(200) | `+0.1271` | **Bullish** |
+| RSI (14D) | `+0.1217` | **Bullish** |
+| S&P 500 5D Return | `-0.1142` | **Bearish** |
 
 ---
 

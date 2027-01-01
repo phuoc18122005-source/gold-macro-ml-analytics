@@ -1,51 +1,51 @@
 {
-  "updated_utc": "2026-12-31 08:50 UTC",
+  "updated_utc": "2027-01-01 07:26 UTC",
   "latest_market_date": "2026-12-31",
   "market_snapshot": {
-    "gold_usd_oz": 3572.0,
-    "gold_daily_chg_pct": 1.09,
-    "gold_ytd_pct": -17.5,
-    "gold_vnd_tael_m": 111.69,
+    "gold_usd_oz": 3596.7,
+    "gold_daily_chg_pct": 1.79,
+    "gold_ytd_pct": -16.93,
+    "gold_vnd_tael_m": 112.46,
     "usdvnd": 25935.0,
-    "dxy": 107.19,
-    "us10y_pct": 5.06,
-    "rsi_14": 39.8,
-    "vol_20d_ann_pct": 21.66
+    "dxy": 107.44,
+    "us10y_pct": 5.2,
+    "rsi_14": 42.0,
+    "vol_20d_ann_pct": 22.3
   },
   "ml_forecast": {
     "horizon_trading_days": 5,
     "model_used": "XGBoost Classifier",
-    "prob_up_pct": 29.1,
+    "prob_up_pct": 29.0,
     "signal": "BEARISH",
     "top_live_drivers": [
       {
         "feature": "US 10Y Treasury Yield",
-        "shap_impact": -1.2166,
+        "shap_impact": -1.1108,
         "direction": "Bearish"
       },
       {
         "feature": "Seasonality (Cos)",
-        "shap_impact": 0.2193,
+        "shap_impact": 0.2183,
         "direction": "Bullish"
       },
       {
         "feature": "USD Index (DXY) 20D Chg",
-        "shap_impact": -0.1513,
+        "shap_impact": -0.1924,
         "direction": "Bearish"
       },
       {
         "feature": "Gold vs SMA(200)",
-        "shap_impact": 0.1271,
+        "shap_impact": 0.1229,
         "direction": "Bullish"
       },
       {
-        "feature": "RSI (14D)",
-        "shap_impact": 0.1217,
+        "feature": "S&P 500 20D Return",
+        "shap_impact": 0.09,
         "direction": "Bullish"
       },
       {
-        "feature": "S&P 500 5D Return",
-        "shap_impact": -0.1142,
+        "feature": "20D Realized Vol",
+        "shap_impact": -0.0896,
         "direction": "Bearish"
       }
     ]
@@ -57,8 +57,8 @@
     "cvar_99_1d_pct": -7.11,
     "var_95_5d_pct": -6.82,
     "cvar_95_5d_pct": -8.95,
-    "current_drawdown_pct": -32.84,
-    "var_95_5d_per_10_tael_vnd_m": 76.17
+    "current_drawdown_pct": -32.37,
+    "var_95_5d_per_10_tael_vnd_m": 76.69
   },
   "model_comparison": [
     {
@@ -111,7 +111,7 @@
     }
   ],
   "data_quality": {
-    "run_timestamp_utc": "2026-12-31 08:50 UTC",
+    "run_timestamp_utc": "2027-01-01 07:26 UTC",
     "row_count": 2264,
     "date_start": "2018-01-02",
     "date_end": "2026-12-31",

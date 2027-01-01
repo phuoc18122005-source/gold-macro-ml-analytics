@@ -12,17 +12,17 @@
 
 ## Live Market & ML Snapshot *(Auto-Updated Daily)*
 
-- **Last Pipeline Run:** `2026-12-31 08:50 UTC`
+- **Last Pipeline Run:** `2027-01-01 07:26 UTC`
 - **Latest Market Close:** `2026-12-31`
 - **Data Quality Status:** `PASSED` (2264 validated trading days, 0 missing values)
 
 | Metric | Latest Value | Context |
 | :--- | :---: | :--- |
-| **Gold Futures (`GC=F`)** | **$3,572.00 / oz** | Daily: `+1.09%` \| YTD: `-17.50%` |
-| **Implied VN Gold Price** | **111.69M VND / lượng** | Based on USD/VND `25,935` |
-| **Macro Indicators** | DXY `107.19` \| US 10Y `5.06%` | RSI(14): `39.8` \| 20D Vol: `21.66%` |
-| **5-Day ML Signal (XGBoost)** | **`BEARISH`** | `P(Up 5D) = 29.1%` |
-| **Tail Risk (1Y Historical)** | 1D 95% VaR: `-3.01%` \| CVaR: `-4.27%` | 5D 95% VaR / 10 lượng: **~76.17M VND** |
+| **Gold Futures (`GC=F`)** | **$3,596.70 / oz** | Daily: `+1.79%` \| YTD: `-16.93%` |
+| **Implied VN Gold Price** | **112.46M VND / lượng** | Based on USD/VND `25,935` |
+| **Macro Indicators** | DXY `107.44` \| US 10Y `5.20%` | RSI(14): `42.0` \| 20D Vol: `22.30%` |
+| **5-Day ML Signal (XGBoost)** | **`BEARISH`** | `P(Up 5D) = 29.0%` |
+| **Tail Risk (1Y Historical)** | 1D 95% VaR: `-3.01%` \| CVaR: `-4.27%` | 5D 95% VaR / 10 lượng: **~76.69M VND** |
 
 ---
 
@@ -48,12 +48,12 @@
 
 | Feature | Latest SHAP Impact | Direction |
 | :--- | :---: | :---: |
-| US 10Y Treasury Yield | `-1.2166` | **Bearish** |
-| Seasonality (Cos) | `+0.2193` | **Bullish** |
-| USD Index (DXY) 20D Chg | `-0.1513` | **Bearish** |
-| Gold vs SMA(200) | `+0.1271` | **Bullish** |
-| RSI (14D) | `+0.1217` | **Bullish** |
-| S&P 500 5D Return | `-0.1142` | **Bearish** |
+| US 10Y Treasury Yield | `-1.1108` | **Bearish** |
+| Seasonality (Cos) | `+0.2183` | **Bullish** |
+| USD Index (DXY) 20D Chg | `-0.1924` | **Bearish** |
+| Gold vs SMA(200) | `+0.1229` | **Bullish** |
+| S&P 500 20D Return | `+0.0900` | **Bullish** |
+| 20D Realized Vol | `-0.0896` | **Bearish** |
 
 ---
 

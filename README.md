@@ -12,7 +12,7 @@
 
 ## Live Market & ML Snapshot *(Auto-Updated Daily)*
 
-- **Last Pipeline Run:** `2027-01-01 07:26 UTC`
+- **Last Pipeline Run:** `2027-01-02 06:56 UTC`
 - **Latest Market Close:** `2026-12-31`
 - **Data Quality Status:** `PASSED` (2264 validated trading days, 0 missing values)
 
